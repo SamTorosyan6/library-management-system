@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Member Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Member Details</h3>
+        <div>
+            <a href="/books" class="btn btn-outline-secondary btn-sm">Books</a>
+            <a href="/categories" class="btn btn-outline-secondary btn-sm">Categories</a>
+            <a href="/members" class="btn btn-outline-secondary btn-sm">Members</a>
+            <a href="/borrows" class="btn btn-outline-secondary btn-sm">Borrows</a>
+        </div>
+    </div>
+
+    <!-- Member info -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><b>ID:</b> <span th:text="${member.id}"></span></p>
+            <p><b>Full Name:</b> <span th:text="${member.fullName}"></span></p>
+            <p><b>Email:</b> <span th:text="${member.email}"></span></p>
+            <p><b>Phone:</b> <span th:text="${member.phone}"></span></p>
+        </div>
+    </div>
+
+    <!-- Borrowed books -->
+    <h5 class="mb-2">Borrowed Books</h5>
+
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:if="${#lists.isEmpty(borrowedBooks)}">
+            <td colspan="4">This member has no borrowed books.</td>
+        </tr>
+
+        <tr th:each="b : ${borrowedBooks}">
+            <td th:text="${b.id}"></td>
+            <td th:text="${b.title}"></td>
+            <td th:text="${b.author}"></td>
+            <td>
+                <a class="btn btn-sm btn-danger"
+                   th:href="@{/members/details/delete(memberId=${member.id}, bookId=${b.id})}">
+                    Remove
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
